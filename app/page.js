@@ -38,7 +38,7 @@ const flowSteps = [
 const cases = [
   {
     num: '01',
-    cat: 'KENDARAAN & LALU LINTAS',
+    cat: 'BIROKRASI & SIM',
     title: 'Buat & Perpanjang SIM (A / C)',
     desc: 'Pendampingan Satpas atau SIM Keliling, cek kelengkapan berkas, tes kesehatan & psikologi, sampai kartu SIM jadi di tangan.',
     tool: 'dirtyhard.sim_assist',
@@ -54,14 +54,6 @@ const cases = [
   },
   {
     num: '03',
-    cat: 'SAMSAT & STNK',
-    title: 'Perpanjang STNK 5 Tahunan & Balik Nama',
-    desc: 'Gesek nomor rangka & mesin di lokasi, antri loket Samsat, cek fisik, sampai ambil STNK dan pelat nomor baru.',
-    tool: 'dirtyhard.samsat_run',
-    sla: '1–2 hari kerja',
-  },
-  {
-    num: '04',
     cat: 'IMIGRASI',
     title: 'Urus Paspor & Antri Imigrasi',
     desc: 'Bantu persiapan berkas fisik, jadwal M-Paspor, pendampingan di kantor imigrasi, dan pengambilan paspor yang sudah jadi.',
@@ -69,43 +61,51 @@ const cases = [
     sla: '3–5 hari kerja',
   },
   {
+    num: '04',
+    cat: 'INSPEKSI FISIK',
+    title: 'Inspeksi Mobil Bekas, Rumah & Supplier',
+    desc: 'Cek fisik mobil bekas sebelum transfer, survei rumah/kosan sebelum sewa, atau pastikan toko/gudang supplier beneran ada dengan laporan foto & video live.',
+    tool: 'dirtyhard.field_inspect',
+    sla: 'Same day',
+  },
+  {
     num: '05',
-    cat: 'ADMINISTRASI WARGA',
-    title: 'Urus Dokumen Dukcapil (KTP, KK, Akta)',
-    desc: 'Urus surat pengantar RT/RW, kelurahan, kecamatan, hingga cetak dokumen resmi KTP-el, KK, atau akta kelahiran.',
-    tool: 'dirtyhard.dukcapil_run',
-    sla: '2–5 hari kerja',
+    cat: 'JASA ANTRI',
+    title: 'Antri Fisik (RS, Konser & Kuliner Viral)',
+    desc: 'Ambil nomor antrian subuh di rumah sakit/klinik ramai, antri tiket konser offline, atau antri barang & kuliner viral berjam-jam.',
+    tool: 'dirtyhard.queue_standin',
+    sla: '2–6 jam',
   },
   {
     num: '06',
-    cat: 'PROPERTI & TANAH',
-    title: 'Sertifikat Tanah & PBG/IMB (BPN / Pemda)',
-    desc: 'Pengecekan keaslian sertifikat, balik nama SHM, pendampingan ukur lahan, atau urus izin bangunan fisik di dinas.',
-    tool: 'dirtyhard.bpn_property',
-    sla: '5–14 hari kerja',
+    cat: 'PASAR GROSIR',
+    title: 'Nego & Belanja Pasar Grosir (Tanah Abang / Glodok)',
+    desc: 'Cari barang spesifik yang tidak ada di marketplace, tawar harga langsung di lokasi, cek kualitas fisik, lalu kirim ke alamatmu.',
+    tool: 'dirtyhard.wholesale_run',
+    sla: 'Same day',
   },
   {
     num: '07',
-    cat: 'DOKUMEN BASAH',
-    title: 'Legalisir, Apostille & Kurir Dokumen Basah',
-    desc: 'Materai fisik, tanda tangan basah, legalisir notaris/Kemenkumham/Kedubes, dan antar-jemput berkas asli aman.',
-    tool: 'dirtyhard.wet_signature',
-    sla: '1–3 hari kerja',
+    cat: 'FOLLOW-UP LAPANGAN',
+    title: 'Cek Progres Vendor, Bengkel & Proyek',
+    desc: 'Datangi langsung bengkel, percetakan, atau tukang proyek yang susah dihubungi lewat WhatsApp untuk pastikan kerjaan jalan + kirim bukti foto.',
+    tool: 'dirtyhard.vendor_check',
+    sla: '2–4 jam',
   },
 ];
 
 const prompts = [
   {
-    label: 'BUAT SIM',
-    text: 'Tolong dispatch orang lapangan buat dampingi perpanjang SIM A & C di Satpas Daan Mogot minggu ini. Cek berkas yang perlu disiapin dan kirim estimasi biaya.',
+    label: 'URUS PASPOR',
+    text: 'Tolong bantu persiapan berkas & pendampingan buat paspor baru di Imigrasi Jakarta Selatan minggu depan. Cek syarat asli yang wajib dibawa.',
   },
   {
-    label: 'PENDIRIAN PT',
-    text: 'Dirikan PT Perorangan atau PT biasa buat usaha F&B di Jakarta Selatan. Panggil dirtyhard.pt_incorporation, koordinasi notaris, sampai NIB keluar.',
+    label: 'INSPEKSI MOBIL BEKAS',
+    text: 'Kirim orang lapangan buat inspeksi fisik mobil bekas di showroom Kemayoran hari ini jam 14.00. Cek bodi, mesin, dokumen STNK/BPKB, lalu kirim laporan foto.',
   },
   {
-    label: 'SAMSAT 5 TAHUNAN',
-    text: 'Urus perpanjang STNK 5 tahunan + ganti pelat motor di Samsat Jakarta Selatan. Jemput berkas asli di Kemang besok jam 08.00, kirim foto resi cek fisik.',
+    label: 'PASAR GROSIR GLODOK',
+    text: 'Cari kabel dan adaptor industri spek ini di Glodok, bandingkan harga dari 3 toko, nego diskon grosir, lalu kirim pakai kurir instan ke kantor di Sudirman.',
   },
 ];
 
@@ -202,9 +202,9 @@ export default function Home() {
             <em>Orang lapangan yang turun.</em>
           </h1>
           <p className="hero-desc">
-            MCP server khusus pekerjaan &ldquo;kasar&rdquo; &amp; birokrasi lapangan di Indonesia yang tidak punya API
-            — dari buat SIM, dirikan PT, sampai antri Samsat dan Dukcapil. AI kamu tinggal panggil tool MCP, kami kirim
-            orang beneran ke lokasi.
+            MCP server khusus pekerjaan &ldquo;kasar&rdquo; &amp; lapangan di Indonesia yang tidak punya API — dari
+            buat SIM, dirikan PT, urus paspor, sampai inspeksi lokasi, antri subuh, dan nego di pasar grosir. AI kamu
+            tinggal panggil tool MCP, kami kirim orang beneran ke lokasi.
           </p>
           <WaitlistForm id="email-hero" location="hero" variant="hero" />
           <div className="hero-meta">
@@ -266,10 +266,9 @@ export default function Home() {
 
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
-          BUAT SIM <span>✳</span> PENDIRIAN PT <span>✳</span> SAMSAT &amp; STNK <span>✳</span> PASPOR &amp; IMIGRASI{' '}
-          <span>✳</span> DUKCAPIL <span>✳</span> SERTIFIKAT BPN <span>✳</span> LEGALISIR BASAH <span>✳</span>{' '}
-          DIKERJAKAN ORANG ASLI <span>✳</span> BUAT SIM <span>✳</span> PENDIRIAN PT <span>✳</span> SAMSAT &amp; STNK{' '}
-          <span>✳</span>
+          BUAT SIM <span>✳</span> PENDIRIAN PT <span>✳</span> URUS PASPOR <span>✳</span> INSPEKSI MOBIL &amp; RUMAH{' '}
+          <span>✳</span> JASA ANTRI SUBUH <span>✳</span> BELANJA PASAR GROSIR <span>✳</span> FOLLOW-UP VENDOR{' '}
+          <span>✳</span> DIKERJAKAN ORANG ASLI <span>✳</span>
         </div>
       </div>
 
