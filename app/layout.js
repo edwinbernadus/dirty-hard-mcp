@@ -1,9 +1,9 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Dirty Hard MCP — AI yang mikir, orang lapangan yang turun',
+  title: 'Dirty Hard MCP — Cara Curang Beresin Urusan Ribet di Indonesia',
   description:
-    'MCP server untuk pekerjaan kasar & lapangan di Indonesia: buat SIM, dirikan PT, urus paspor, inspeksi mobil/rumah, jasa antri, belanja pasar grosir, hingga follow-up vendor. AI tinggal panggil tool, orang beneran yang turun.',
+    'Males antri subuh, males bolak-balik urus SIM, PT, paspor, atau cek lokasi? Cukup chat AI, MCP kami kirim orang beneran ke lapangan. Tinggal terima beres.',
 };
 
 export default function RootLayout({ children }) {

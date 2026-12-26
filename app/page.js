@@ -5,90 +5,78 @@ import { initPostHog, trackEvent } from './posthog';
 const flowSteps = [
   {
     num: '01',
-    title: 'Chat AI Assistant',
-    tag: 'USER -> AI',
-    desc: 'Kamu cukup minta urusan lapangan lewat Claude, ChatGPT, atau Cursor. Tanpa isi form panjang.',
+    title: 'Chat AI kayak biasa',
+    tag: 'STEP 01',
+    desc: 'Bilang aja maumu di Claude atau ChatGPT. Nggak perlu isi form panjang.',
   },
   {
     num: '02',
-    title: 'Panggil MCP Tool',
-    tag: 'MCP PAYLOAD',
-    desc: 'AI mengirim structured task (dispatch_human_task) berisi jenis urusan, kota, dan daftar berkas.',
+    title: 'MCP kirim orang ke lokasi',
+    tag: 'STEP 02',
+    desc: 'AI panggil tool MCP, tiket langsung masuk ke orang lapangan terverifikasi di kotamu.',
   },
   {
     num: '03',
-    title: 'Kirim ke Orang Lapangan',
-    tag: 'DISPATCH',
-    desc: 'Sistem melempar tiket ke runner atau agen lapangan terverifikasi yang paham medan di kota terkait.',
-  },
-  {
-    num: '04',
-    title: 'Eksekusi Fisik & Bukti Live',
-    tag: 'ON THE GROUND',
-    desc: 'Orang beneran jemput berkas, antri loket, gesek nomor rangka, dan kirim foto resi real-time ke MCP.',
-  },
-  {
-    num: '05',
-    title: 'Berkas Kembali & Laporan',
-    tag: 'COMPLETED',
-    desc: 'Dokumen fisik diantar balik ke alamatmu. AI menerima status completed beserta rincian biaya resmi.',
+    title: 'Terima beres + bukti foto',
+    tag: 'STEP 03',
+    desc: 'Progres & foto resi masuk real-time. Berkas atau barang langsung diantar ke tanganmu.',
   },
 ];
 
 const cases = [
   {
     num: '01',
-    cat: 'BIROKRASI & SIM',
-    title: 'Buat & Perpanjang SIM (A / C)',
-    desc: 'Pendampingan Satpas atau SIM Keliling, cek kelengkapan berkas, tes kesehatan & psikologi, sampai kartu SIM jadi di tangan.',
+    cat: 'SIM',
+    title: 'SIM Jadi Tanpa Drama Antri',
+    desc: 'Pendampingan Satpas/SIM Keliling, cek berkas, tes kesehatan, sampai SIM di tangan.',
     tool: 'dirtyhard.sim_assist',
-    sla: '1 hari kerja',
+    sla: '1 hari',
   },
   {
     num: '02',
-    cat: 'LEGALITAS USAHA',
-    title: 'Pendirian PT / CV & NIB',
-    desc: 'Urus akta notaris, SK Kemenkumham, NPWP badan, hingga OSS RBA / NIB tanpa perlu bolak-balik ke kantor notaris.',
+    cat: 'BISNIS',
+    title: 'Dirikan PT/CV Sambil Rebahan',
+    desc: 'Akta notaris, SK Kemenkumham, NPWP, sampai NIB beres tanpa bolak-balik kantor.',
     tool: 'dirtyhard.pt_incorporation',
-    sla: '3–7 hari kerja',
+    sla: '3–7 hari',
   },
   {
     num: '03',
     cat: 'IMIGRASI',
-    title: 'Urus Paspor & Antri Imigrasi',
-    desc: 'Bantu persiapan berkas fisik, jadwal M-Paspor, pendampingan di kantor imigrasi, dan pengambilan paspor yang sudah jadi.',
+    title: 'Urus Paspor Anti-Pusing',
+    desc: 'Bereskan berkas fisik, jadwal M-Paspor, pendampingan imigrasi, sampai ambil paspor jadi.',
     tool: 'dirtyhard.imigrasi_assist',
-    sla: '3–5 hari kerja',
+    sla: '3–5 hari',
   },
   {
     num: '04',
-    cat: 'INSPEKSI FISIK',
-    title: 'Inspeksi Mobil Bekas, Rumah & Supplier',
-    desc: 'Cek fisik mobil bekas sebelum transfer, survei rumah/kosan sebelum sewa, atau pastikan toko/gudang supplier beneran ada dengan laporan foto & video live.',
+    cat: 'ANTI KETIPU',
+    title: 'Cek Mobil Bekas, Rumah & Supplier',
+    desc: 'Sebelum transfer jutaan, kirim orang kami cek fisik ke lokasi + kirim video & foto live.',
     tool: 'dirtyhard.field_inspect',
     sla: 'Same day',
   },
   {
     num: '05',
     cat: 'JASA ANTRI',
-    title: 'Antri Fisik (RS, Konser & Kuliner Viral)',
-    desc: 'Ambil nomor antrian subuh di rumah sakit/klinik ramai, antri tiket konser offline, atau antri barang & kuliner viral berjam-jam.',
+    title: 'Antri Subuh? Biar Kita Aja',
+    desc: 'Antri RS/klinik jam 5 pagi, war tiket konser offline, sampai kuliner viral berjam-jam.',
     tool: 'dirtyhard.queue_standin',
     sla: '2–6 jam',
   },
   {
     num: '06',
-    cat: 'PASAR GROSIR',
-    title: 'Nego & Belanja Pasar Grosir (Tanah Abang / Glodok)',
-    desc: 'Cari barang spesifik yang tidak ada di marketplace, tawar harga langsung di lokasi, cek kualitas fisik, lalu kirim ke alamatmu.',
+    cat: 'GROSIR',
+    title: 'Nego & Belanja ke Glodok / Tanah Abang',
+    desc: 'Cari barang langka, tawar harga langsung di pasar grosir, cek kualitas, langsung kirim.',
     tool: 'dirtyhard.wholesale_run',
     sla: 'Same day',
   },
   {
     num: '07',
-    cat: 'FOLLOW-UP LAPANGAN',
-    title: 'Cek Progres Vendor, Bengkel & Proyek',
-    desc: 'Datangi langsung bengkel, percetakan, atau tukang proyek yang susah dihubungi lewat WhatsApp untuk pastikan kerjaan jalan + kirim bukti foto.',
+    cat: 'FOLLOW-UP',
+    title: 'Samperin Vendor & Tukang yang Ngilang',
+    desc: 'Bengkel, percetakan, atau tukang susah di-WA? Orang kami datengin langsung + kirim bukti foto.',
     tool: 'dirtyhard.vendor_check',
     sla: '2–4 jam',
   },
@@ -97,15 +85,15 @@ const cases = [
 const prompts = [
   {
     label: 'URUS PASPOR',
-    text: 'Tolong bantu persiapan berkas & pendampingan buat paspor baru di Imigrasi Jakarta Selatan minggu depan. Cek syarat asli yang wajib dibawa.',
+    text: 'Bantu siapin berkas & temani urus paspor baru di Imigrasi Jaksel minggu depan. Cek syarat asli yang wajib dibawa.',
   },
   {
-    label: 'INSPEKSI MOBIL BEKAS',
-    text: 'Kirim orang lapangan buat inspeksi fisik mobil bekas di showroom Kemayoran hari ini jam 14.00. Cek bodi, mesin, dokumen STNK/BPKB, lalu kirim laporan foto.',
+    label: 'CEK MOBIL BEKAS',
+    text: 'Kirim orang cek fisik mobil bekas di Kemayoran jam 14.00 hari ini. Cek bodi, mesin, STNK/BPKB, lalu kirim foto.',
   },
   {
     label: 'PASAR GROSIR GLODOK',
-    text: 'Cari kabel dan adaptor industri spek ini di Glodok, bandingkan harga dari 3 toko, nego diskon grosir, lalu kirim pakai kurir instan ke kantor di Sudirman.',
+    text: 'Cari adaptor industri ini di Glodok, bandingin 3 toko, nego harga grosir, langsung kirim instan ke Sudirman.',
   },
 ];
 
@@ -143,7 +131,7 @@ function WaitlistForm({ id, location, variant }) {
         <div className="input-row">
           <input id={id} name="email" type="email" placeholder="you@example.com" required maxLength="254" />
           <button disabled={status === 'loading'}>
-            {status === 'loading' ? 'Mengirim...' : 'Join waitlist'} <span>↗</span>
+            {status === 'loading' ? 'Mengirim...' : 'Ambil slot waitlist'} <span>↗</span>
           </button>
         </div>
       </form>
@@ -182,29 +170,28 @@ export default function Home() {
           </span>
         </a>
         <nav className="nav-links" aria-label="Navigasi utama">
-          <a href="#flow">Alur MCP</a>
-          <a href="#kasus">7 Contoh Kasus</a>
-          <a href="#prompts">Contoh Prompt</a>
+          <a href="#flow">Cara Kerja</a>
+          <a href="#kasus">Bisa Nyuruh Apa?</a>
+          <a href="#prompts">Contoh Chat</a>
         </nav>
         <a className="nav-cta" href="#waitlist">
-          Join waitlist
+          Ambil Slot Waitlist
         </a>
       </header>
 
       <section className="hero wrap">
         <div className="hero-copy">
           <div className="eyebrow">
-            <span className="dot" /> DIRTY HARD MCP · HUMAN-IN-THE-LOOP INDONESIA
+            <span className="dot" /> CARA CURANG BERESIN URUSAN RIBET DI INDONESIA
           </div>
           <h1>
-            AI yang mikir.
+            Kamu nyuruh AI.
             <br />
-            <em>Orang lapangan yang turun.</em>
+            <em>Orang kami yang capek.</em>
           </h1>
           <p className="hero-desc">
-            MCP server khusus pekerjaan &ldquo;kasar&rdquo; &amp; lapangan di Indonesia yang tidak punya API — dari
-            buat SIM, dirikan PT, urus paspor, sampai inspeksi lokasi, antri subuh, dan nego di pasar grosir. AI kamu
-            tinggal panggil tool MCP, kami kirim orang beneran ke lokasi.
+            Males antri subuh buat SIM &amp; paspor? Pusing dirikan PT atau takut ketipu beli mobil bekas? Tinggal chat
+            Claude/ChatGPT — MCP kami langsung kirim orang beneran ke lapangan.
           </p>
           <WaitlistForm id="email-hero" location="hero" variant="hero" />
           <div className="hero-meta">
@@ -229,7 +216,7 @@ export default function Home() {
             <div className="dispatch-block">
               <span className="block-label mono">1. USER PROMPT</span>
               <p className="bubble">
-                &ldquo;Tolong urus perpanjang STNK 5 tahunan + ganti plat di Samsat Jaksel.&rdquo;
+                &ldquo;Tolong urus paspor / antri Samsat Jaksel besok pagi.&rdquo;
               </p>
             </div>
 
@@ -237,7 +224,7 @@ export default function Home() {
               <span className="block-label mono">2. MCP TOOL CALL</span>
               <pre className="code-box">
 {`dirtyhard.dispatch_human({
-  task: "samsat_5th",
+  task: "samsat_jaksel",
   city: "Jakarta Selatan"
 })`}
               </pre>
@@ -248,8 +235,8 @@ export default function Home() {
               <div className="human-row">
                 <span className="avatar">BS</span>
                 <div>
-                  <strong>Budi S. (Runner Jaksel)</strong>
-                  <p>Sedang antri loket cek fisik · Foto resi terkirim</p>
+                  <strong>Budi S. (Orang Lapangan Jaksel)</strong>
+                  <p>Udah di loket · Foto resi terkirim</p>
                 </div>
               </div>
               <div className="progress-track">
@@ -266,9 +253,9 @@ export default function Home() {
 
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
-          BUAT SIM <span>✳</span> PENDIRIAN PT <span>✳</span> URUS PASPOR <span>✳</span> INSPEKSI MOBIL &amp; RUMAH{' '}
-          <span>✳</span> JASA ANTRI SUBUH <span>✳</span> BELANJA PASAR GROSIR <span>✳</span> FOLLOW-UP VENDOR{' '}
-          <span>✳</span> DIKERJAKAN ORANG ASLI <span>✳</span>
+          GAK USAH ANTRI SUBUH <span>✳</span> LU YANG NYURUH AI, KITA YANG TEMPUH <span>✳</span> BUAT SIM &amp; PASPOR{' '}
+          <span>✳</span> DIRIKAN PT <span>✳</span> CEK MOBIL BEKAS <span>✳</span> NEGO GLODOK <span>✳</span> TERIMA
+          BERES <span>✳</span>
         </div>
       </div>
 
@@ -276,14 +263,13 @@ export default function Home() {
         <div className="section-head">
           <div>
             <div className="eyebrow">
-              <span className="dot" /> KENAPA HARUS ORANG?
+              <span className="dot" /> KENAPA HARUS ORANG ASLI?
             </div>
-            <h2>Alur kerja MCP -&gt; Orang Lapangan</h2>
+            <h2>3 langkah. Tanpa ribet, tanpa drama.</h2>
           </div>
           <p className="section-sub">
-            Kerjaan kasar di Indonesia butuh hadir fisik, antri loket, gesek nomor rangka, tanda tangan basah, dan
-            navigasi birokrasi lapangan. Tidak ada API yang bisa menggantikan itu — jadi MCP kami meneruskannya ke
-            orang beneran.
+            Urusan di Indonesia nggak punya API — harus antri fisik, tanda tangan basah, dan nego langsung. Makanya AI
+            kamu kami sambungkan ke orang beneran.
           </p>
         </div>
 
@@ -305,13 +291,12 @@ export default function Home() {
         <div className="section-head">
           <div>
             <div className="eyebrow">
-              <span className="dot" /> 7 CONTOH KASUS DI INDONESIA
+              <span className="dot" /> APA AJA BISA DISURUH (ASAL HALAL)
             </div>
-            <h2>Kerjaan kasar yang bisa di-dispatch</h2>
+            <h2>7 urusan paling bikin males yang bisa kamu lempar ke AI</h2>
           </div>
           <p className="section-sub">
-            Mulai dari urusan SIM dan PT sampai sertifikat tanah dan legalisir basah. Setiap tiket punya tool MCP
-            spesifik dan estimasi SLA yang jelas.
+            Dari birokrasi sampai urusan lapangan yang bikin capek. Pilih tugas, biar orang kami yang turun.
           </p>
         </div>
 
@@ -366,12 +351,12 @@ export default function Home() {
         <div className="cta-inner">
           <div>
             <div className="eyebrow eyebrow-light">
-              <span className="dot" /> EARLY ACCESS · JABODETABEK &amp; BALI
+              <span className="dot" /> SLOT KOTA TERBATAS · JABODETABEK &amp; BALI
             </div>
-            <h2>Biar AI yang mikir, orang kami yang turun.</h2>
+            <h2>Hidup terlalu singkat buat antri &amp; ribet sendiri.</h2>
             <p>
-              Daftar waitlist untuk akses awal Dirty Hard MCP. Kami buka bertahap per kota supaya setiap tiket tetap
-              dikerjakan runner terverifikasi.
+              Masuk waitlist sekarang sebelum slot kota kamu penuh. Begitu buka, AI kamu langsung punya tangan dan kaki
+              di Indonesia.
             </p>
           </div>
           <WaitlistForm id="email-bottom" location="bottom" variant="bottom" />
